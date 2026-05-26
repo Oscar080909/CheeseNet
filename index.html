@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CheeseNet</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="user-profile">
+
+        <!-- PERFIL -->
+        <div class="user-avatar" id="userAvatar">
+            <span id="userInitial">U</span>
+        </div>
+
+        <!-- PUBLICAR -->
+        <div class="publish-btn" onclick="openPublishModal()">
+            <i class="fas fa-plus"></i>
+        </div>
+
+        <!-- LOGOUT -->
+        <div class="publish-btn" onclick="logout()">
+            <i class="fas fa-right-from-bracket"></i>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CONTENIDO -->
+
+<div class="container">
+
+    <div class="header">
+
+        <h1 class="logo">
+            <i class="fas fa-cheese-wedge"></i>
+            CheeseNet
+        </h1>
+
+        <p class="subtitle">
+            Comparte tus quesos favoritos 🧀
+        </p>
+
+    </div>
+
+    <!-- FEED -->
+
+    <div class="feed" id="feed">
+
+    </div>
+
+</div>
+
+<!-- REELS -->
+
+<h2 class="form-title" style="margin-top:60px;">
+    🎬 CheeseReels
+</h2>
+
+<div class="reels-container" id="reelsContainer">
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

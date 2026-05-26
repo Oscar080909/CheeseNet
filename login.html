@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CheeseNet - La Red Social de Quesos</title>
+
+    <!-- ICONOS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <!-- FUENTE -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ========================================= -->
+<!-- NAVBAR -->
+<!-- ========================================= -->
+
+<div class="navbar" id="navbar" style="display: none;">
+
+    <div class="user-profile">
+
+        <!-- PERFIL -->
+        <div class="user-avatar" id="userAvatar">
+            <span id="userInitial">U</span>
+        </div>
+
+        <!-- PUBLICAR -->
+        <div class="publish-btn" onclick="openPublishModal()">
+            <i class="fas fa-plus"></i>
+        </div>
+
+        <!-- CERRAR SESIÓN -->
+        <div class="publish-btn" onclick="logout()">
+            <i class="fas fa-right-from-bracket"></i>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================================= -->
+<!-- CONTENEDOR -->
+<!-- ========================================= -->
+
+<div class="container">
+
+    <!-- ========================================= -->
+    <!-- LANDING PAGE -->
+    <!-- ========================================= -->
+
+    <div id="landingPage">
+
+        <div class="header">
+
+            <h1 class="logo">
+                <i class="fas fa-cheese-wedge"></i>
+                CheeseNet
+            </h1>
+
+            <p class="subtitle">
+                La red social definitiva para amantes del queso
+            </p>
+
+        </div>
+
+        <!-- QUESOS FLOTANTES -->
+
+        <div class="cheese-float cheese1">
+            <i class="fas fa-cheese-wedge"></i>
+        </div>
+
+        <div class="cheese-float cheese2">
+            <i class="fas fa-cheese-wedge"></i>
+        </div>
+
+        <div class="cheese-float cheese3">
+            <i class="fas fa-cheese-wedge"></i>
+        </div>
+
+        <!-- TARJETA PRINCIPAL -->
+
+        <div class="main-card" id="mainCard">
+
+            <div class="cheese1-hover">
+                <i class="fas fa-cheese-wedge"></i>
+            </div>
+
+            <div class="cheese2-hover">
+                <i class="fas fa-cheese-wedge"></i>
+            </div>
+
+            <h2>¡Descubre el mundo del queso!</h2>
+
+            <p>
+                Comparte tus mejores quesos, encuentra recetas increíbles
+                y conecta con otros queseros apasionados
+            </p>
+
+            <!-- BOTONES -->
+
+            <div class="auth-buttons">
+
+                <a href="#"
+                   class="btn btn-primary"
+                   onclick="openModal('register')">
+
+                    <i class="fas fa-user-plus"></i>
+                    Registrarse
+
+                </a>
+
+                <a href="#"
+                   class="btn btn-secondary"
+                   onclick="openModal('login')">
+
+                    <i class="fas fa-sign-in-alt"></i>
+                    Iniciar Sesión
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================================= -->
+<!-- MODAL REGISTRO -->
+<!-- ========================================= -->
+
+<div id="registerModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close"
+              onclick="closeModal('register')">
+
+            &times;
+
+        </span>
+
+        <h2 class="form-title">
+            <i class="fas fa-user-plus"></i>
+            Registrarse
+        </h2>
+
+        <form id="registerForm">
+
+            <div class="form-group">
+                <input
+                    type="text"
+                    id="regName"
+                    placeholder="Nombre completo"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <input
+                    type="text"
+                    id="regUsername"
+                    placeholder="Nombre de usuario"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <input
+                    type="email"
+                    id="regEmail"
+                    placeholder="Correo electrónico"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <input
+                    type="password"
+                    id="regPassword"
+                    placeholder="Contraseña"
+                    required
+                    minlength="6"
+                >
+            </div>
+
+            <div class="form-group">
+                <input
+                    type="password"
+                    id="regConfirmPassword"
+                    placeholder="Confirmar contraseña"
+                    required
+                >
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary full-width">
+
+                <i class="fas fa-cheese-wedge"></i>
+                Crear cuenta
+
+            </button>
+
+        </form>
+
+        <p class="modal-link">
+
+            ¿Ya tienes cuenta?
+
+            <a href="#"
+               onclick="switchModal('register','login')">
+
+               Inicia sesión
+
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ========================================= -->
+<!-- MODAL LOGIN -->
+<!-- ========================================= -->
+
+<div id="loginModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close"
+              onclick="closeModal('login')">
+
+            &times;
+
+        </span>
+
+        <h2 class="form-title">
+            <i class="fas fa-sign-in-alt"></i>
+            Iniciar Sesión
+        </h2>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+
+                <input
+                    type="text"
+                    id="loginUsername"
+                    placeholder="Nombre de usuario"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Contraseña"
+                    required
+                >
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-secondary full-width">
+
+                <i class="fas fa-cheese-wedge"></i>
+                Entrar
+
+            </button>
+
+        </form>
+
+        <p class="modal-link">
+
+            ¿Nuevo en CheeseNet?
+
+            <a href="#"
+               onclick="switchModal('login','register')">
+
+               Regístrate aquí
+
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
